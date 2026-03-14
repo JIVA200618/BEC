@@ -3,21 +3,26 @@ from database.mongodb import patients_collection
 
 router = APIRouter()
 
-@router.post("/patients")
+patients = []
 
-def create_patient(data: dict):
+@router.post("/add-patient")
 
-    patients_collection.insert_one(data)
+def add_patient(name:str, age:int, symptoms:str):
 
-    return {
-        "message": "Patient stored successfully"
+    patient = {
+        "name": name,
+        "age": age,
+        "symptoms": symptoms,
+        "priority": "medium"
     }
 
+    patients.append(patient)
 
-@router.get("/patients")
+    return {"message":"patient added"}
 
-def get_patients():
 
-    patients = list(patients_collection.find({}, {"_id":0}))
+@router.get("/queue")
+
+def patient_queue():
 
     return patients

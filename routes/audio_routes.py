@@ -1,4 +1,5 @@
 from fastapi import APIRouter, UploadFile, File
+from services.speech_to_text import transcribe_audio
 import whisper
 import os
 
@@ -23,3 +24,4 @@ async def transcribe_audio(file: UploadFile = File(...)):
     return {
         "transcription": result["text"]
     }
+

@@ -1,11 +1,15 @@
 from pymongo import MongoClient
+import os
 
-# connect to mongodb
-client = MongoClient("mongodb://localhost:27017")
+# MongoDB connection
+MONGO_URL = os.getenv("MONGO_URL", "mongodb://localhost:27017")
 
-# database name
+client = MongoClient(MONGO_URL)
+
 db = client["aivacare"]
 
-# collections
+# Collections
 patients_collection = db["patients"]
 consultations_collection = db["consultations"]
+prescriptions_collection = db["prescriptions"]
+conversation_collection = db["conversations"]

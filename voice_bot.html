@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AivaCare AI Doctor</title>
+</head>
+
+<body>
+
+<h2>🩺 AivaCare AI Doctor</h2>
+
+<button onclick="startListening()">🎤 Talk to AI Doctor</button>
+
+<p id="user"></p>
+<p id="ai"></p>
+
+<script>
+
+let recognition;
+
+function startListening(){
+
+recognition = new webkitSpeechRecognition();
+recognition.lang = "en-IN";
+recognition.continuous = false;
+
+recognition.onresult = function(event){
+
+let text = event.results[0][0].transcript;
+
+document.getElementById("user").innerText = "Patient: " + text;
+
+fetch("http://127.0.0.1:8000/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message:text})
+})
+.then(res=>res.json())
+.then(data=>{
+
+document.getElementById("ai").innerText = "AI Doctor: " + data.response;
+
+let speech = new SpeechSynthesisUtterance(data.response);
+
+speech.onend = () => {
+startListening(); // AI listens again after speaking
+};
+
+speechSynthesis.speak(speech);
+
+});
+
+}
+
+recognition.start();
+
+}
+
+</script>
+
+</body>
+</html>

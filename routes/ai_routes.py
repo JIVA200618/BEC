@@ -1,7 +1,8 @@
 from fastapi import APIRouter
 from services.ai_engine import process_consultation
 from database.mongodb import consultations_collection
-
+from database.mongodb import conversation_collection
+from services.report_service import generate_medical_report
 
 router = APIRouter()
 
@@ -18,3 +19,16 @@ def process(data: dict):
     "analysis": result
 })
 
+def create_report(patient_id: str):
+
+    conversations = list(
+        conversation_collection.find({"patient_id": patient_id})
+    )
+
+    report = generate_medical_report(conversations)
+
+    return {
+
+        "patient_id": patient_id,
+        "medical_report": report
+    }
